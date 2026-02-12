@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Run Demo - Load Testing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Cloud Run Demo System</h1>
+            <p>Test load balancing với fallback bucket</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>System Status</h2>
+                <div id="status-display">
+                    <div class="status-item">
+                        <span class="label">Active Requests:</span>
+                        <span id="active-requests" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Utilization:</span>
+                        <span id="utilization" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Instance:</span>
+                        <span id="instance-id" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Last Update:</span>
+                        <span id="last-update" class="value">-</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Load Testing</h2>
+                <div class="test-controls">
+                    <div class="input-group">
+                        <label>Số lượng requests:</label>
+                        <input type="number" id="request-count" value="50" min="1" max="1000">
+                    </div>
+                    <div class="input-group">
+                        <label>Concurrent requests:</label>
+                        <input type="number" id="concurrent-count" value="10" min="1" max="100">
+                    </div>
+                    <button id="start-test-btn" class="btn btn-primary">Start Load Test</button>
+                    <button id="stop-test-btn" class="btn btn-secondary" disabled>Stop Test</button>
+                </div>
+                <div id="test-results">
+                    <h3>Results:</h3>
+                    <div class="result-item">
+                        <span>Total Requests:</span>
+                        <span id="total-requests">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Successful:</span>
+                        <span id="success-count" class="success">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Failed (503):</span>
+                        <span id="error-count" class="error">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Avg Response Time:</span>
+                        <span id="avg-response">0ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>API Testing</h2>
+                <div class="api-controls">
+                    <button class="btn" onclick="testGetData()">GET /api/data</button>
+                    <button class="btn" onclick="testProcess()">POST /api/process</button>
+                    <button class="btn" onclick="testSlowEndpoint()">GET /api/slow</button>
+                    <button class="btn btn-error" onclick="testError503()">Test 503 Error</button>
+                    <button class="btn btn-error" onclick="testErrorRandom()">Test Random</button>
+                </div>
+                <div id="api-response">
+                    <pre id="response-display">Chờ response...</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="logs-section">
+            <h2>Request Logs</h2>
+            <div id="logs" class="logs"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
